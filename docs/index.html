@@ -5,32 +5,32 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#faf9f5">
-  <meta name="description" content="我是 caolvchong218，南方科技大学数学系在读学生。这里有一棵可以展开的证明树、帮我读书的工具，还有几件可以直接玩的小作品。">
+  <meta name="description" content="我在南方科技大学读数学。这里放着我写的程序、课程项目和两款网页游戏。">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
-  <title>caolvchong218 · 数学与小工具</title>
+  <title>caolvchong218</title>
   <link rel="canonical" href="https://caolvchong218.github.io/">
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
-  <meta property="og:title" content="caolvchong218 · 数学与小工具">
-  <meta property="og:description" content="在南方科技大学读数学。沿着一段证明往下问，或动手转一转环面纽结。">
+  <meta property="og:title" content="caolvchong218">
+  <meta property="og:description" content="我在南方科技大学读数学。这里放着我写的程序、课程项目和两款网页游戏。">
   <meta property="og:url" content="https://caolvchong218.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:image" content="https://caolvchong218.github.io/share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="caolvchong218 的主页与蓝色三叶结">
+  <meta property="og:image:alt" content="caolvchong218 和 218 个蓝点">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="./style.css">
   <script src="./page.js" defer></script>
-  <script src="./knot.js" defer></script>
+  <script src="./art.js" defer></script>
+  <script src="./figure.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳到正文</a>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="sprites" aria-hidden="true">
     <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
-    <symbol id="turn" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1"/></symbol>
     <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
   </svg>
@@ -44,47 +44,55 @@
   <main id="main">
     <div class="hero wrap">
       <div class="introduction">
-        <div class="eyebrow campus"><span lang="en">SUSTech</span>南方科技大学 · 数学系在读</div>
         <h1><span>你好，我是</span>caolvchong<i>218</i></h1>
-        <p>读证明时，我常在「显然」旁边画个问号。<br class="desktop">我喜欢和 AI 一起推敲这些省略的步骤，也给自己写了几个读书和做题时用得上的小工具。</p>
+        <p class="intro">我在南方科技大学读数学。</p>
         <div class="actions">
-          <a class="primary" href="#work">看我的作品 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="primary" href="#work">看看项目 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
           <a class="mail-link" href="#contact"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg> 给我写信</a>
         </div>
       </div>
-      <figure class="drawing" aria-label="互动图形">
+      <figure class="drawing" id="sketch" aria-label="互动图形">
         <div class="plot">
-          <noscript><img src="./knot.png" alt="蓝色的三叶结" width="900" height="760"></noscript>
-          <canvas id="knot" hidden tabindex="0" aria-label="三叶结。可拖动或用方向键旋转，按 Home 恢复朝向。" aria-describedby="knot-help" width="900" height="760"></canvas>
+          <noscript><img src="./dots.png" alt="218 个蓝点排成圆盘" width="720" height="600"></noscript>
+          <canvas id="picture" width="1200" height="1000" hidden tabindex="0" role="button" aria-describedby="hint"></canvas>
           <span class="axis top-left" aria-hidden="true">+</span><span class="axis bottom-left" aria-hidden="true">+</span><span class="axis top-right" aria-hidden="true">+</span><span class="axis bottom-right" aria-hidden="true">+</span>
         </div>
-        <figcaption>
-          <span id="knot-help"><b id="knot-title">三叶结</b><span class="interactive" hidden> · 拖动旋转</span></span>
-          <div class="knot-controls" hidden role="group" aria-label="选择环面纽结">
-            <button type="button" data-q="3" aria-pressed="true" aria-label="三叶结，T(2,3)">3</button>
-            <button type="button" data-q="5" aria-pressed="false" aria-label="五叶结，T(2,5)">5</button>
-            <button type="button" data-q="7" aria-pressed="false" aria-label="环面纽结 T(2,7)">7</button>
-            <button id="reset" type="button" aria-label="复位视角" title="复位视角"><svg class="icon" aria-hidden="true"><use href="#turn"/></svg></button>
+        <figcaption id="underplot" hidden>
+          <div class="sketch-switch" role="group" aria-label="选择图形">
+            <button type="button" data-art="points" aria-pressed="true">218 个点</button>
+            <button type="button" data-art="square" aria-pressed="false">拼方块</button>
+          </div>
+          <div class="sketch-controls" id="dot-controls" role="group" aria-label="排列方式">
+            <button type="button" data-mode="0" aria-pressed="true" aria-label="圆盘" title="圆盘"><svg viewBox="0 0 22 22" aria-hidden="true" fill="currentColor"><circle cx="11" cy="11" r="2"/><circle cx="11" cy="4" r="1.55"/><circle cx="11" cy="18" r="1.55"/><circle cx="4.9" cy="7.5" r="1.55"/><circle cx="4.9" cy="14.5" r="1.55"/><circle cx="17.1" cy="7.5" r="1.55"/><circle cx="17.1" cy="14.5" r="1.55"/></svg></button>
+            <button type="button" data-mode="1" aria-pressed="false" aria-label="波浪" title="波浪"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 8q4.5-7 9 0t9 0M2 14q4.5-7 9 0t9 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+            <button type="button" data-mode="2" aria-pressed="false" aria-label="数字 218" title="数字 218"><span>218</span></button>
+          </div>
+          <div class="sketch-controls" id="block-controls" role="group" aria-label="方块层数和视角" hidden>
+            <button type="button" id="less-block" aria-label="减少一层">−</button>
+            <button type="button" id="compose">拼起来</button>
+            <button type="button" id="more-block" aria-label="增加一层">+</button>
           </div>
         </figcaption>
-        <details class="formula">
-          <summary>这条曲线怎么画？</summary>
-          <div>沿着圆环的大圈走 2 周，同时绕着管壁转 <var id="turns">3</var> 周，就会回到出发点。把管心到圆环中心的距离记为 <var>R</var>，管半径记为 <var>r</var>，其中 <var>R &gt; r &gt; 0</var>。取 <var>0 ≤ t ≤ 2π</var>，令 <var>q</var> 为所选圈数。</div>
-          <p><var>x</var> = (<var>R</var> + <var>r</var> cos <var>qt</var>) cos 2<var>t</var><br><var>y</var> = (<var>R</var> + <var>r</var> cos <var>qt</var>) sin 2<var>t</var><br><var>z</var> = <var>r</var> sin <var>qt</var></p>
-          <div>这里的 3、5、7 和 2 都互素，所以每次画出的都是一条闭曲线。</div>
+        <div class="relation" id="odd-sum" role="group" aria-label="选一个奇数，查看对应的方块" hidden></div>
+        <div class="sketch-hint" id="hint" aria-live="polite" hidden></div>
+        <details class="formula" id="reason" hidden>
+          <summary>为什么刚好能拼成正方形？</summary>
+          <div id="reason-example"></div>
+          <p><var>n</var>² − (<var>n</var> − 1)² = 2<var>n</var> − 1</p>
+          <div>从 1 块开始，每次把边长增加一格，添的方块数依次是 3、5、7……所以前 <var>n</var> 个奇数相加，恰好等于 <var>n</var>²。</div>
         </details>
       </figure>
     </div>
     <section class="wrap works" id="work" aria-labelledby="work-title">
       <header class="section-head">
-        <h2 id="work-title">学习与工具</h2>
+        <h2 id="work-title">平时写的程序</h2>
         <a class="subtle" href="https://github.com/caolvchong218?tab=repositories">全部仓库 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
       </header>
       <article class="proof" id="proof">
         <div class="proof-title">
           <div class="eyebrow">DeepSeek Harness<span>TypeScript</span></div>
           <h3>数学证明树</h3>
-          <p>我想弄清一个引理，又不想在一长串对话里找回原题。于是我做了一个插件，点开定理就能在旁边继续追问。</p>
+          <p>读到不熟的引理，可以在旁边开个分支，单独讨论它的证明。看完再回到原题，不用往上翻聊天记录。</p>
           <div class="links">
             <a href="https://github.com/caolvchong218/dsh-math-proof-tree/blob/main/README.zh.md">中文说明 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
             <a href="https://github.com/caolvchong218/dsh-math-proof-tree">源代码 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
@@ -127,7 +135,7 @@
           <div class="pict book" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M9 15q12-6 23 2 10-8 23-2v35q-13-5-23 2-10-7-23-2zM32 17v35M15 23q5-2 11 1m-11 6q5-2 11 1m-11 6q5-2 11 1"/><path d="m41 40 3-8 11-16 5 4-12 16-7 4Z" fill="currentColor" stroke="none"/></svg></div>
           <div>
             <div class="eyebrow">Android<span>Java</span></div><h3>大肥鱼笔记与伴读</h3>
-            <p>看 PDF 时，能不能把前一页的假设和这一页的证明放在一起问？我把选文、手写批注和按文档保存的对话放进了阅读器。</p>
+            <p>我在平板上看 PDF 时用的阅读器。可以手写批注，也可以把前一页的假设和这一页的证明选在一起问。</p>
             <a href="https://github.com/caolvchong218/dafeiyu-notes">选择笔记版或伴读版 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
           </div>
         </article>
@@ -135,7 +143,7 @@
           <div class="pict chart" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M10 12v40h45M16 42l10-13 9 4 15-17m-35 18 10-15 12 18 16 5"/><circle cx="50" cy="16" r="3" fill="currentColor"/></svg></div>
           <div>
             <div class="eyebrow">团队课程项目<span>Python</span></div><h3>青序 · 量化研究工作台</h3>
-            <p>一段回撤是哪些交易造成的？在这门计算金融课里，我们把回测曲线、订单和实验配置连在一起，也保留了没能改善结果的尝试。</p>
+            <p>和同学一起做的计算金融课程项目。沿着回测曲线可以查到具体的交易和费用，仓库里也放了实验报告。</p>
             <a href="https://github.com/caolvchong218/cf2026-quant-platform">查看实验与报告 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
           </div>
         </article>
@@ -166,7 +174,7 @@
   <footer id="contact">
     <div class="wrap">
       <div class="contact-body">
-        <div><h2>给我写信</h2><p>有不同的证法，或是哪个工具用着不顺手？欢迎来信。</p></div>
+        <div><h2>给我写信</h2><p>有别的证法，或者发现了程序里的问题，都可以写信给我。</p></div>
         <div class="contact-row">
           <a class="email" href="mailto:12412408@mail.sustech.edu.cn">12412408@mail.sustech.edu.cn</a>
           <button type="button" id="copy-mail" hidden aria-label="复制邮箱地址" title="复制邮箱地址"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button>
