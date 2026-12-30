@@ -1,0 +1,107 @@
+/* Mathematical notes and the seven-vertex example */
+.research {border-top:1px solid var(--line); padding:35px 0 49px}
+.research .section-head {margin-bottom:12px}
+.research-intro {color:var(--muted);max-width:49em;line-height:1.95;margin-bottom:26px}
+.research p a,.math-shelf li a {color:var(--blue);text-decoration:underline;text-underline-offset:.21em;text-decoration-thickness:1px;text-decoration-color:#1448cf4d}
+.math-feature {display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:clamp(26px,5.3vw,80px);padding:clamp(25px,3.5vw,48px);background:#edf1eb;border-radius:18px}
+.math-story {min-width:0}
+.math-story .eyebrow {color:#286354;letter-spacing:0}
+.math-story .eyebrow a {font:600 19px/1.4 var(--serif)}
+.math-story .eyebrow .icon {width:14px;height:14px}
+.math-story h3 {font-size:clamp(25px,2.3vw,32px);line-height:1.45;text-wrap:balance;margin:12px 0 17px}
+.math-story p,.math-shelf p,.math-shelf li {color:var(--muted);line-height:1.9;text-wrap:pretty}
+.math-story p+p,.math-shelf p+p {margin-top:12px}
+.math-story strong {color:var(--ink);font-weight:650}
+.math-story .links {margin-top:12px;gap:2px 24px}
+.math-bound {margin-top:12px}
+.math-bound summary,.sample-answer summary {color:#206252;font-size:15px;font-weight:550;min-height:32px;line-height:32px;width:fit-content}
+.math-bound[open] summary {margin-bottom:8px}
+.math-bound p {font-size:15px}
+.representatives {min-width:0;background:#fffefa;box-shadow:0 3px 4px #14203c05,0 12px 32px #213f340a;border:1px solid #d6dfd6;border-radius:12px;padding:17px 25px 14px}
+.sample-head {display:flex;align-items:center;justify-content:space-between;min-height:40px}
+.sample-head h4 {font:600 17px/1.4 var(--sans)}
+#clear-group {color:var(--blue);font-size:14px;min-height:40px;min-width:44px}
+#clear-group:disabled {color:#667487;cursor:default}
+.network {position:relative;isolation:isolate;width:100%;max-width:400px;aspect-ratio:5/3;margin:6px auto 13px}
+.network svg {width:100%;height:100%;display:block;overflow:visible}
+.network path {stroke:#8294b3;stroke-width:2.2;stroke-linejoin:round;fill:none}
+.network path:nth-child(-n+2){fill:#eff3fd}
+.network path.represented {stroke:var(--blue);stroke-width:3.3}
+.network path:nth-child(-n+2).represented {fill:#dce7ff}
+.vertex {position:absolute;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;width:clamp(32px,3.14vw,43px);aspect-ratio:1;background:#fffefa;border:1.6px solid var(--blue);font:600 17px/1 var(--serif);color:var(--blue)}
+.vertex::after {content:"";position:absolute;inset:-6px;border-radius:50%}
+.vertex:disabled {cursor:default;opacity:1}
+.vertex:focus-visible {border-radius:50%}
+.vertex[aria-pressed=true] {background:var(--blue);color:white;box-shadow:0 0 0 4px #1448cf19}
+[data-person=A],[data-person=F]{left:29%}
+[data-person=E],[data-person=G]{left:71%}
+[data-person=A],[data-person=E]{top:13.33333%}
+[data-person=F],[data-person=G]{top:86.66667%}
+[data-person=B],[data-person=C],[data-person=D]{top:50%}
+[data-person=B]{left:8%}
+[data-person=C]{left:50%}
+[data-person=D]{left:92%}
+.group-key {display:flex;justify-content:center;gap:clamp(8px,1.65vw,20px);font:500 14px/1.4 var(--code);color:var(--muted)}
+.group-key span {display:flex;align-items:center;gap:5px}
+.group-key span::before {content:"";border:1px solid currentColor;width:6px;height:6px;border-radius:50%}
+.group-key .represented {color:var(--blue)}
+.group-key .represented::before {background:currentColor}
+.group-note {margin:12px 0 5px;text-align:center;line-height:1.6;font-size:14px;color:var(--muted)}
+.representatives.solved .group-note {color:#175a48;font-weight:600}
+.sample-answer {text-align:center;border-top:1px dashed #ced6cf;padding-top:6px;margin-top:12px;font-size:14px;color:var(--muted)}
+.sample-answer summary {margin:auto;font-size:14px}
+.sample-answer p {text-align:left;padding:2px 2px 7px}
+.math-shelf {display:grid;grid-template-columns:1fr 1fr;column-gap:54px;row-gap:0;margin-top:18px;align-items:start}
+.math-shelf details {border-bottom:1px solid var(--line);padding:0 0 19px}
+.math-shelf summary {display:block;position:relative;padding:20px 32px 0 0;list-style:none;font-size:19px;font-weight:600;line-height:1.5}
+.math-shelf summary::-webkit-details-marker {display:none}
+.math-shelf summary span {display:block;color:var(--muted);font-size:14px;font-weight:400;margin-top:5px}
+.math-shelf summary::after {content:"+";position:absolute;right:4px;top:calc(50% + 10px);transform:translateY(-50%);font:400 24px/1 var(--code);color:var(--blue)}
+.math-shelf [open] summary::after {content:"−"}
+.math-shelf [open] summary {margin-bottom:13px}
+.math-shelf ul {list-style:none;margin:12px 0 0;padding:0}
+.math-shelf li+li,.math-shelf ul+p {margin-top:10px}
+.math-shelf p,.math-shelf li {font-size:15px}
+@media (hover:hover) {
+ .vertex:enabled:hover {box-shadow:0 0 0 5px #1448cf22}
+ .research p a:hover,.math-shelf a:hover {text-decoration-color:currentColor}
+ .research summary:hover,.math-story .eyebrow a:hover {color:var(--blue)}
+}
+@media(max-width:940px){
+ .math-feature{grid-template-columns:1fr 1fr;gap:19px;padding:22px}
+ .representatives{padding:12px 16px 10px}
+ .math-story p{font-size:15px}
+ .math-shelf{column-gap:32px}
+}
+@media(max-width:760px){
+ .research{padding:26px 0 32px}
+ .research-intro{font-size:15px;margin-bottom:18px}
+ .math-feature{grid-template-columns:100%;padding:23px 18px 18px;gap:17px;border-radius:15px}
+ .math-story h3{margin:8px 0 12px}
+ .math-story .links{margin-top:9px;gap:0 16px}
+ .math-story .links a{font-size:14px}
+ .math-shelf{grid-template-columns:100%;margin-top:6px}
+ .math-shelf summary{font-size:18px;padding-top:17px}
+ .math-shelf details{padding-bottom:16px}
+ .vertex{width:clamp(32px,8vw,40px)}
+}
+@media(max-width:490px){
+ .research .section-head a{white-space:nowrap}
+ .group-key{gap:10px;font-size:13px}
+}
+@media(max-width:390px){
+ .top nav .github{display:none}
+ .research .section-head{gap:6px}
+ .research .section-head h2{font-size:23px}
+ .math-feature{padding:18px 12px 12px}
+ .math-story{padding-inline:3px}
+ .math-story h3{font-size:23px}
+ .representatives{padding-inline:12px}
+ .group-key{gap:8px}
+}
+@media print{
+ .math-feature,.math-shelf{display:block}
+ .network{max-width:250px}
+ .math-feature{padding:10px}
+ #clear-group{display:none}
+}

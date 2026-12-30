@@ -2,11 +2,13 @@
 
 [打开主页](https://caolvchong218.github.io/)　·　[拼方块](https://caolvchong218.github.io/#square)　·　[读一段证明](https://caolvchong218.github.io/#proof)
 
-我在南方科技大学读数学。这个页面放了我写的程序、和同学一起做的计算金融课程项目，以及 24 点小花园和鹿了吗。
+我在南方科技大学读数学。这个页面放了[和 AI 一起抽到的数学题](https://caolvchong218.github.io/#math)、我写的程序、和同学一起做的计算金融课程项目，以及 24 点小花园和鹿了吗。
 
 [![caolvchong218 和 218 个蓝点](docs/share.png)](https://caolvchong218.github.io/)
 
 ## 页面上的几个小实验
+
+- **七个人，五个圈子**　点选代表，看哪些极大团已经有人入选。这个例子来自 [Erdős #151 的主页介绍](https://caolvchong218.github.io/#erdos151)。[十六页图解](docs/erdos-151.pdf)和 [Lean 源码](https://github.com/caolvchong218/open-math-agents/tree/13ce2c826a83c412a6301ee6a6d85dfa6416802e)给出了有限范围的结论和复验方法。
 
 - **218 个点**　点图切换圆盘、波浪和数字，左右拖动可以旋转。三种排列用的都是 218 个点。
 - **拼方块**　点算式中的奇数可以看到对应的一组方块。点「拼起来」看它们拼成正方形，用加减号调节边长。聚焦图形后可以用方向键操作，按 Home 复位。

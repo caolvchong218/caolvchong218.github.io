@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#faf9f5">
-  <meta name="description" content="我在南方科技大学读数学。这里放着我写的程序、课程项目和两款网页游戏。">
+  <meta name="description" content="我在南方科技大学读数学。这里放着我和 AI 一起做的数学题、写的程序和两款网页游戏。">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
   <title>caolvchong218</title>
   <link rel="canonical" href="https://caolvchong218.github.io/">
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <meta property="og:title" content="caolvchong218">
-  <meta property="og:description" content="我在南方科技大学读数学。这里放着我写的程序、课程项目和两款网页游戏。">
+  <meta property="og:description" content="我在南方科技大学读数学。这里放着我和 AI 一起做的数学题、写的程序和两款网页游戏。">
   <meta property="og:url" content="https://caolvchong218.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
@@ -22,6 +22,8 @@
   <meta property="og:image:alt" content="caolvchong218 和 218 个蓝点">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./math.css">
+  <script src="./math.js" defer></script>
   <script src="./page.js" defer></script>
   <script src="./art.js" defer></script>
   <script src="./figure.js" defer></script>
@@ -37,7 +39,7 @@
   <header class="top wrap">
     <a class="brand" href="#top"><img width="37" height="37" src="./mark.svg" alt="">caolvchong218</a>
     <nav aria-label="主导航">
-      <a href="#work">作品</a><a class="wide-nav" href="#play">试玩</a><a href="#contact">联系</a>
+      <a href="#math">数学</a><a href="#work">作品</a><a class="wide-nav" href="#play">试玩</a><a href="#contact">联系</a>
       <a class="github" href="https://github.com/caolvchong218">GitHub <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
     </nav>
   </header>
@@ -47,8 +49,8 @@
         <h1><span>你好，我是</span>caolvchong<i>218</i></h1>
         <p class="intro">我在南方科技大学读数学。</p>
         <div class="actions">
-          <a class="primary" href="#work">看看项目 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
-          <a class="mail-link" href="#contact"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg> 给我写信</a>
+          <a class="primary" href="#math">数学抽卡 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="mail-link" href="#work">看看项目 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
         </div>
       </div>
       <figure class="drawing" id="sketch" aria-label="互动图形">
@@ -83,6 +85,84 @@
         </details>
       </figure>
     </div>
+    <section class="wrap research" id="math" aria-labelledby="math-title">
+      <header class="section-head">
+        <h2 id="math-title">和 AI 一起抽数学题</h2>
+        <a class="subtle" href="https://github.com/caolvchong218/open-math-agents/tree/13ce2c826a83c412a6301ee6a6d85dfa6416802e">复验说明 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      </header>
+      <p class="research-intro">我把在 <a href="https://lefttosolve.com/">Left to Solve</a> 随机领题叫作“抽卡”。抽到有意思的题，我来挑方向，让 Codex 分头试证、找反例、写成 Lean 代码，再交给 Lean 内核逐步检查。</p>
+      <article class="math-feature" id="erdos151">
+        <div class="math-story">
+          <div class="eyebrow"><a href="https://www.erdosproblems.com/151">Erdős #151 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a><span>图论</span></div>
+          <h3>每个圈子都有代表，<br>最少选几个人？</h3>
+          <p>两个人认识，就在他们之间连条线。一群人彼此都认识，再也找不到能加入的新人，就算一个“极大团”。只看至少两人的团，一个人可以代表好几个团。</p>
+          <p>我一开始想弄清 47 人和 48 人这两关。后来我们证明，<strong>顶点数不超过 66 的所有图</strong>都满足 Erdős 猜想给出的上界。一般情形仍未解决。</p>
+          <details class="math-bound">
+            <summary>这个上界怎么算？</summary>
+            <p>在每张有 <var>n</var> 个点的无三角形图中，找一组人数最多、彼此都不认识的人。把所有这些图的答案取最小值，记作 <var>H</var>(<var>n</var>)。猜想说，对任意 <var>n</var> 点图，最多选 <var>n</var> − <var>H</var>(<var>n</var>) 人就够了。</p>
+            <p>更一般地，我们证明了只要 <var>H</var>(<var>n</var>) ≤ 13，上界就成立。<a href="https://github.com/caolvchong218/open-math-agents/blob/13ce2c826a83c412a6301ee6a6d85dfa6416802e/Lean/High14Final74.lean">74 点的条件归约</a>还表明，假设 <var>H</var>(74) ≤ 14 且存在 74 点反例，就能从中提取一个极小障碍，它的非孤立点只可能有 21、22 或 23 个。</p>
+            <p><a href="https://github.com/lefttosolve2/open-math-agents/pull/405410">上游提交</a>中的证明覆盖 <var>H</var>(<var>n</var>) ≤ 12。66 点版已在本地通过 Lean 检查，源码单独公开。</p>
+          </details>
+          <div class="links"><a href="./erdos-151.pdf">读中文图解 · 16 页 PDF <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a><a href="https://github.com/caolvchong218/open-math-agents/blob/13ce2c826a83c412a6301ee6a6d85dfa6416802e/Lean/Order61.lean">看 Lean 证明 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+        </div>
+        <div class="representatives" aria-labelledby="try-title">
+          <div class="sample-head"><h4 id="try-title">七个人，五个圈子</h4><button type="button" id="clear-group" hidden>重选</button></div>
+          <div class="network" role="group" aria-label="点选代表。五个极大团分别为 ABC、CDE、BF、FG、DG。">
+            <svg viewBox="0 0 400 240" aria-hidden="true">
+              <path data-group="ABC" d="M116 32 32 120H200Z"/>
+              <path data-group="CDE" d="M284 32 200 120H368Z"/>
+              <path data-group="BF" d="M32 120 116 208"/>
+              <path data-group="FG" d="M116 208H284"/>
+              <path data-group="DG" d="M368 120 284 208"/>
+            </svg>
+            <button type="button" class="vertex" data-person="A" aria-pressed="false" disabled>A</button>
+            <button type="button" class="vertex" data-person="B" aria-pressed="false" disabled>B</button>
+            <button type="button" class="vertex" data-person="C" aria-pressed="false" disabled>C</button>
+            <button type="button" class="vertex" data-person="D" aria-pressed="false" disabled>D</button>
+            <button type="button" class="vertex" data-person="E" aria-pressed="false" disabled>E</button>
+            <button type="button" class="vertex" data-person="F" aria-pressed="false" disabled>F</button>
+            <button type="button" class="vertex" data-person="G" aria-pressed="false" disabled>G</button>
+          </div>
+          <div class="group-key" aria-hidden="true"><span data-group="ABC">ABC</span><span data-group="CDE">CDE</span><span data-group="BF">BF</span><span data-group="FG">FG</span><span data-group="DG">DG</span></div>
+          <p class="group-note" id="group-note" aria-live="polite">两个三角形和下面三条边，各算一个圈子。</p>
+          <details class="sample-answer"><summary>看一种最优选法</summary><p>选 B、C、G 就够了。每人最多能代表两个圈子，两人最多顾到四个，所以至少要三人。</p></details>
+        </div>
+      </article>
+      <div class="math-shelf">
+        <details id="erdos-notes">
+          <summary>另外五道 Erdős 题<span>四份已合并的归约，一条反例</span></summary>
+          <p>归约证明的是“只要解决这些子问题，就能推出目标”。下面四份归约已合入项目，原题仍需分别研究。</p>
+          <ul>
+            <li><a href="https://github.com/lefttosolve2/open-math-agents/pull/183200">#295 · 埃及分数</a>　用不同的单位分数凑出 1，把最少项数和最大分母联系起来。</li>
+            <li><a href="https://github.com/lefttosolve2/open-math-agents/pull/181749">#365 (ii) · 相邻强数</a>　先按 <var>n</var>(<var>n</var> + 1) 的平方类分组，再控制同一组里两项的间距。</li>
+            <li><a href="https://github.com/lefttosolve2/open-math-agents/pull/182315">#770 (i) · 倍数集的密度</a>　先看有限个素数产生的周期集合，再估计新加入的倍数占多少。</li>
+            <li><a href="https://github.com/lefttosolve2/open-math-agents/pull/181101">#942 · 增长速度</a>　允许上界和下界先用不同的幂次，再用上极限找回共同的指数。</li>
+          </ul>
+          <p><a href="https://github.com/lefttosolve2/open-math-agents/issues/184134">#1191 (ii) · 反例报告</a>　把同一把刻度尺平移到相邻区块，得到一条辅助假设的反例。原猜想本身不在这个反例的范围内。</p>
+        </details>
+        <details id="prime-notes">
+          <summary>一对孪生素数能用多少次？<span>同一对 1,430 位素数，覆盖 1,014 个指数</span></summary>
+          <p><a href="https://oeis.org/A212488">A212488</a> 问，能否选正整数 <var>k</var>，让 (5<sup>n</sup> − <var>k</var>)5<sup>n</sup> 左右相邻的数都是素数？从 1023 到 2036，只要随着指数调整 <var>k</var>，让中间那个数始终等于 3,416,160 × 5<sup>2036</sup>，就能反复用同一对素数。</p>
+          <p><a href="https://github.com/caolvchong218/open-math-agents/blob/13ce2c826a83c412a6301ee6a6d85dfa6416802e/Lean/Twin10Extended.lean">Lean 已验证 2 到 2036 都有解</a>。这里没有求最小的 <var>k</var>。<a href="https://github.com/lefttosolve2/open-math-agents/pull/408232">无穷范围的归约</a>还留下两组待证条件。</p>
+          <p><a href="https://github.com/caolvchong218/open-math-agents/blob/13ce2c826a83c412a6301ee6a6d85dfa6416802e/Lean/Odd9Certificate.lean">A124247 · 双阶乘</a>　把 <var>n</var> 每次减 2 连乘到 1 或 2，得到 <var>n</var>!!。已排除 342 至 2399 的所有下标，以及所有不小于 2 的偶数下标。在这些范围内，<var>n</var>!! − 8 和 <var>n</var>!! + 8 不可能是连续素数。</p>
+        </details>
+        <details id="merged-proofs">
+          <summary>四份已合并的 Lean 证明<span>MathOverflow 与整数序列百科 OEIS</span></summary>
+          <p>下面链接直达项目接受的证明。每份证明针对仓库里的具体命题，其中也有对已有数学论证的形式化。</p>
+          <ul>
+            <li><a href="https://github.com/lefttosolve2/open-math-agents/blob/3aaeab194c2defa190b665217b1611af30678bbd/proofs/mo-77804.lean">MO 77804 · 有向无环图</a>　每个点最多连出 <var>k</var> 条边时，证明总边数的上界并构造达到上界的图。</li>
+            <li><a href="https://github.com/lefttosolve2/open-math-agents/blob/75cd8e5786e173f63503fa6a51a8a91de3fad9ac/proofs/mo-513625.lean">MO 513625 · 素数判别</a>　用模 6 的因子分解刻画 3<var>n</var> − 2 和 3<var>n</var> + 2 同为素数的条件。</li>
+            <li><a href="https://github.com/lefttosolve2/open-math-agents/blob/75cd8e5786e173f63503fa6a51a8a91de3fad9ac/proofs/mo-158154.lean">MO 158154 · 离散薛定谔算子</a>　沿用已有证明的归约，改用平移后的朗斯基量。</li>
+            <li><a href="https://github.com/lefttosolve2/open-math-agents/blob/75cd8e5786e173f63503fa6a51a8a91de3fad9ac/proofs/oeis-a206912.lean">A206912 · 调和和与对数</a>　把两列数混合排序后，相邻两项对数的名次只差 1 或 2。</li>
+          </ul>
+        </details>
+        <details id="ramsey-notes">
+          <summary>十五个点，多少种连法？<span>Ramsey 图的 1,319 类上界</span></summary>
+          <p>只看恰好有 30 条边、最小度数恰为 2 的 15 点图。要求没有三角形，也找不出 6 个两两不相邻的点。把只差顶点编号的图看作同一种，<a href="https://github.com/lefttosolve2/open-math-agents/pull/405899">Lean 证明最多有 1,319 种</a>。这个数字是上界。</p>
+          <p>另外两份提交涉及<a href="https://github.com/lefttosolve2/open-math-agents/pull/405410">28 点七正则图</a>和<a href="https://github.com/lefttosolve2/open-math-agents/pull/406289">16 点图的分类及有向图中的短圈</a>，各自留下更小的子问题。</p>
+        </details>
+      </div>
+    </section>
     <section class="wrap works" id="work" aria-labelledby="work-title">
       <header class="section-head">
         <h2 id="work-title">平时写的程序</h2>
