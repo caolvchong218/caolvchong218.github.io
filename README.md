@@ -8,6 +8,7 @@
 
 ## 页面上的几个小实验
 
+- **[最小覆盖圆](https://caolvchong218.github.io/#triangles)**　切换三块和四块单位等边三角形，拖动半径滑块观察圆周上的接触点。[三块证明](docs/triangles-3.pdf) · [四块证明](docs/triangles-4.pdf) · [Lean 源码与复验](https://github.com/caolvchong218/triangle-disk-packings)
 - **七个人，五个圈子**　点选代表，看哪些极大团已经有人入选。这个例子来自 [Erdős #151 的主页介绍](https://caolvchong218.github.io/#erdos151)。[十六页图解](docs/erdos-151.pdf)和 [Lean 源码](https://github.com/caolvchong218/open-math-agents/tree/13ce2c826a83c412a6301ee6a6d85dfa6416802e)给出了有限范围的结论和复验方法。
 
 - **218 个点**　点图切换圆盘、波浪和数字，左右拖动可以旋转。三种排列用的都是 218 个点。

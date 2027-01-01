@@ -1,0 +1,38 @@
+/* A unit side measures 100 drawing units in both diagrams. */
+.disk-feature {background:#e8eefb;margin-bottom:22px}
+.disk-feature .eyebrow,.disk-feature .math-bound summary {color:#214f9f}
+.disk-lab {min-width:0;border-radius:13px;border:1px solid #d3dff1;background:#fffefa;padding:16px clamp(14px,2vw,26px) 15px;box-shadow:0 8px 25px #19377409}
+.disk-tools,.disk-input {display:flex;align-items:center;justify-content:space-between;gap:14px}
+.disk-tools [role=group] {display:flex;border-radius:9px;padding:3px;background:#edf1f8}
+.disk-tools button {min-height:36px;font-size:14px;color:#344968}
+.disk-tools [data-count] {border-radius:7px;padding:0 17px}
+.disk-tools [aria-pressed=true] {background:var(--ink);color:white;font-weight:600}
+#disk-reset {color:var(--blue);font-weight:550}
+#disk-reset:hover {text-decoration:underline;text-underline-offset:4px}
+#disk-diagram {width:min(100%,287px);height:auto;display:block;margin:7px auto;overflow:visible}
+.disk-outline {fill:#f2f6fd;stroke:#273c5a;stroke-width:1.1}
+.disk-pieces polygon {stroke-width:1.35;stroke-linejoin:round}
+.disk-pieces .jade {fill:#d4efeb;stroke:#007972}
+.disk-pieces .sky {fill:#d6e3fa;stroke:#305eac}
+.disk-pieces .clay {fill:#f8e4d5;stroke:#b25824}
+.disk-pieces .slate {fill:#dee5eb;stroke:#50667d}
+.disk-radius {stroke:#374e71;stroke-dasharray:3 3;stroke-width:.85}
+.disk-pieces circle {fill:#162d47;stroke:#fffefa;stroke-width:.5}
+.disk-center {fill:white;stroke:#162d47;stroke-width:.9}
+.disk-lab.outside .disk-pieces circle {fill:#ba341e}
+.disk-lab.outside .disk-outline {stroke:#ba341e}
+.disk-lab.outside figcaption {color:#a52c17}
+.disk-input label {white-space:nowrap;font-size:14px}
+.disk-input output {font:600 15px var(--code);color:var(--blue);font-variant-numeric:tabular-nums}
+#disk-size {flex:1;min-width:60px;margin:0;cursor:pointer;accent-color:var(--blue);height:32px}
+.disk-lab figcaption {display:block;text-align:center;line-height:1.6;margin:4px 0 0;min-height:1.6em;font-size:14px}
+.disk-lab img {display:block;width:100%}
+@media(max-width:390px){
+ .disk-tools [data-count] {padding-inline:12px}
+ .disk-input {gap:9px}
+ .disk-lab {padding:11px}
+}
+@media print {
+ .disk-tools,.disk-input {display:none}
+ #disk-diagram {max-width:210px}
+}

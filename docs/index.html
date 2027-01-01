@@ -23,7 +23,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./math.css">
+  <link rel="stylesheet" href="./triangles.css">
   <script src="./math.js" defer></script>
+  <script src="./triangles.js" defer></script>
   <script src="./page.js" defer></script>
   <script src="./art.js" defer></script>
   <script src="./figure.js" defer></script>
@@ -91,6 +93,46 @@
         <a class="subtle" href="https://github.com/caolvchong218/open-math-agents/tree/13ce2c826a83c412a6301ee6a6d85dfa6416802e">复验说明 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
       </header>
       <p class="research-intro">我把在 <a href="https://lefttosolve.com/">Left to Solve</a> 随机领题叫作“抽卡”。抽到有意思的题，我来挑方向，让 Codex 分头试证、找反例、写成 Lean 代码，再交给 Lean 内核逐步检查。</p>
+      <article class="math-feature disk-feature" id="triangles" aria-labelledby="disk-title">
+        <div class="math-story">
+          <div class="eyebrow"><a href="#triangles">最小覆盖圆</a><span>离散几何</span></div>
+          <h3 id="disk-title">三个或四个等边三角形，<br>多小的圆能装下？</h3>
+          <p>我很喜欢这道题。每块三角形的边长都是 1，可以随便转、随便挪，边和顶点可以碰在一起，内部不能重叠。</p>
+          <p>三块时，最小半径是 <strong>3(√3 − √2) ≈ 0.953512</strong>。四块时约为 <strong>0.980598</strong>。重新摆一摆，半径只多了约 0.027，竟能再放进一整块。</p>
+          <p><a href="https://erich-friedman.github.io/packing/triincir/">Friedman</a> 在 1997 年就找到了这两种摆法。我好奇的是，换个摆法，圆还能再小一点吗？两道题的答案都是<strong>不能</strong>。Codex 写出了证明，两条最小半径定理都已通过 Lean 4 检查。</p>
+          <details class="math-bound">
+            <summary>四块的精确答案是什么？</summary>
+            <p>最小半径是 <strong>(√3 / 2)(1 + <var>w</var>) ≈ 0.980598</strong>。其中 <var>w</var> 是方程 <var>w</var>⁴ + 30<var>w</var>² − 72<var>w</var> + 9 = 0 在 (0.13, 0.14) 内唯一的根。</p>
+            <p>图里能看到一种摆法。要排除所有更小的圆，证明先沿三角形的边把每一对分开，再看这些边的法向能不能在一整圈里排得下。还要单独处理圆心落在某一块内部的情形。</p>
+          </details>
+          <div class="links">
+            <a href="./triangles-3.pdf">三块证明 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+            <a href="./triangles-4.pdf">四块证明 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+            <a href="https://github.com/caolvchong218/triangle-disk-packings/blob/main/README.zh-CN.md">Lean 证明 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+        </div>
+        <figure class="disk-lab" aria-label="调节圆盘大小，观察最优摆法">
+          <div class="disk-tools" hidden>
+            <div role="group" aria-label="三角形个数">
+              <button type="button" data-count="3" aria-pressed="false">三块</button>
+              <button type="button" data-count="4" aria-pressed="true">四块</button>
+            </div>
+            <button type="button" id="disk-reset">回到最小圆</button>
+          </div>
+          <svg id="disk-diagram" viewBox="-112 -112 224 224" role="img" aria-label="四个单位等边三角形的最小覆盖圆" hidden>
+            <circle class="disk-outline" r="98"/>
+            <g class="disk-pieces" transform="scale(1,-1)"></g>
+            <circle class="disk-center" r="1.8"/>
+            <path class="disk-radius" d="M0 0L69 -69"/>
+          </svg>
+          <div class="disk-input" hidden>
+            <label for="disk-size">圆半径 <output id="disk-value" for="disk-size"></output></label>
+            <input type="range" min="-100" max="100" value="0" id="disk-size" aria-describedby="disk-note">
+          </div>
+          <figcaption id="disk-note" aria-live="polite">圆心用空心点标出，实心点标出圆周上的顶点。</figcaption>
+          <noscript><img src="./triangles.png" alt="三个和四个等边三角形的最小覆盖圆及其精确半径"></noscript>
+        </figure>
+      </article>
       <article class="math-feature" id="erdos151">
         <div class="math-story">
           <div class="eyebrow"><a href="https://www.erdosproblems.com/151">Erdős #151 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a><span>图论</span></div>
