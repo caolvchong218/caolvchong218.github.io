@@ -1,15 +1,19 @@
-/* A unit side measures 100 drawing units in both diagrams. */
-.disk-feature {background:#e8eefb;margin-bottom:22px}
+/* A unit side measures 100 SVG units in all four configurations. */
+.disk-feature {background:#e8eefb;margin-bottom:22px;grid-template-areas:"intro lab" "story lab";row-gap:12px}
+.disk-intro {grid-area:intro}
+.disk-story {grid-area:story}
+.disk-story .math-bound+p {margin-top:12px}
 .disk-feature .eyebrow,.disk-feature .math-bound summary {color:#214f9f}
-.disk-lab {min-width:0;border-radius:13px;border:1px solid #d3dff1;background:#fffefa;padding:16px clamp(14px,2vw,26px) 15px;box-shadow:0 8px 25px #19377409}
+.disk-lab {grid-area:lab;min-width:0;border-radius:13px;border:1px solid #d3dff1;background:#fffefa;padding:16px clamp(14px,2vw,26px) 15px;box-shadow:0 8px 25px #19377409}
 .disk-tools,.disk-input {display:flex;align-items:center;justify-content:space-between;gap:14px}
-.disk-tools [role=group] {display:flex;border-radius:9px;padding:3px;background:#edf1f8}
-.disk-tools button {min-height:36px;font-size:14px;color:#344968}
-.disk-tools [data-count] {border-radius:7px;padding:0 17px}
+.disk-tools {flex-wrap:wrap;gap:4px 10px}
+.disk-tools [role=group] {display:grid;grid-template-columns:repeat(4,1fr);flex:1 1 182px;max-width:270px;border-radius:9px;padding:3px;background:#edf1f8}
+.disk-tools button {min-height:40px;font-size:14px;color:#344968;white-space:nowrap}
+.disk-tools [data-count] {border-radius:7px}
 .disk-tools [aria-pressed=true] {background:var(--ink);color:white;font-weight:600}
-#disk-reset {color:var(--blue);font-weight:550}
+#disk-reset {margin-left:auto;color:var(--blue);font-weight:550}
 #disk-reset:hover {text-decoration:underline;text-underline-offset:4px}
-#disk-diagram {width:min(100%,287px);height:auto;display:block;margin:7px auto;overflow:visible}
+#disk-diagram {width:min(100%,350px);height:auto;display:block;margin:9px auto;overflow:visible}
 .disk-outline {fill:#f2f6fd;stroke:#273c5a;stroke-width:1.1}
 .disk-pieces polygon {stroke-width:1.35;stroke-linejoin:round}
 .disk-pieces .jade {fill:#d4efeb;stroke:#007972}
@@ -27,8 +31,13 @@
 #disk-size {flex:1;min-width:60px;margin:0;cursor:pointer;accent-color:var(--blue);height:32px}
 .disk-lab figcaption {display:block;text-align:center;line-height:1.6;margin:4px 0 0;min-height:1.6em;font-size:14px}
 .disk-lab img {display:block;width:100%}
+@media(max-width:760px){
+ .disk-feature {grid-template-areas:"intro" "lab" "story";row-gap:16px}
+ .disk-tools button {min-height:44px}
+}
 @media(max-width:390px){
- .disk-tools [data-count] {padding-inline:12px}
+ .disk-tools {column-gap:7px}
+ .disk-tools [role=group] {flex-basis:158px}
  .disk-input {gap:9px}
  .disk-lab {padding:11px}
 }

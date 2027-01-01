@@ -94,30 +94,18 @@
       </header>
       <p class="research-intro">我把在 <a href="https://lefttosolve.com/">Left to Solve</a> 随机领题叫作“抽卡”。抽到有意思的题，我来挑方向，让 Codex 分头试证、找反例、写成 Lean 代码，再交给 Lean 内核逐步检查。</p>
       <article class="math-feature disk-feature" id="triangles" aria-labelledby="disk-title">
-        <div class="math-story">
+        <div class="math-story disk-intro">
           <div class="eyebrow"><a href="#triangles">最小覆盖圆</a><span>离散几何</span></div>
-          <h3 id="disk-title">三个或四个等边三角形，<br>多小的圆能装下？</h3>
-          <p>我很喜欢这道题。每块三角形的边长都是 1，可以随便转、随便挪，边和顶点可以碰在一起，内部不能重叠。</p>
-          <p>三块时，最小半径是 <strong>3(√3 − √2) ≈ 0.953512</strong>。四块时约为 <strong>0.980598</strong>。重新摆一摆，半径只多了约 0.027，竟能再放进一整块。</p>
-          <p><a href="https://erich-friedman.github.io/packing/triincir/">Friedman</a> 在 1997 年就找到了这两种摆法。换个摆法，圆还能再小一点吗？<strong>不能。连最优摆法也只有一种。</strong>无论三块还是四块，把整盘转一转，必要时翻个面，就能和图里完全重合。Codex 给出的最小半径和唯一性证明都已通过 Lean 4 检查。</p>
-          <details class="math-bound">
-            <summary>四块的精确半径是多少？摆法为什么唯一？</summary>
-            <p>最小半径是 <strong>(√3 / 2)(1 + <var>w</var>) ≈ 0.980598</strong>。其中 <var>w</var> 是方程 <var>w</var>⁴ + 30<var>w</var>² − 72<var>w</var> + 9 = 0 在 (0.13, 0.14) 内唯一的根。</p>
-            <p>图里能看到一种摆法。要排除所有更小的圆，证明先沿三角形的边把每一对分开，再看这些边的法向能不能在一整圈里排得下。还要单独处理圆心落在某一块内部的情形。</p>
-            <p>注意图里经过圆心的那条公共边。最优时，三个三角形的位置会互相锁定，第四块能转动的角度被两边的邻居夹到了零。于是有两块必须沿整条边贴合。<a href="./triangles-4-unique.pdf">看四块唯一性的图解证明</a>。</p>
-          </details>
-          <p>七块时，答案恰好是正七边形的外接圆半径。<a href="./triangles-7.pdf">七块的几何证明</a>也说明了摆法为何唯一，尚未用 Lean 验证。还有一组<a href="./triangle-atlas.html#n=366">可以放大看的装填图</a>，最多的一张有 1024 块。</p>
-          <div class="links">
-            <a href="./triangles-3.pdf">三块证明 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
-            <a href="./triangles-4.pdf">四块证明 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
-            <a href="https://github.com/caolvchong218/triangle-disk-packings/blob/main/README.zh-CN.md">Lean 证明 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
-          </div>
+          <h3 id="disk-title">装下这些等边三角形，<br>圆要多大？</h3>
+          <p>我很喜欢这道题。每块三角形的边长都是 1，可以随便转、随便挪，边和顶点可以碰在一起，内部不能重叠。选个块数，试试把圆缩小。</p>
         </div>
         <figure class="disk-lab" aria-label="调节圆盘大小，观察最优摆法">
           <div class="disk-tools" hidden>
             <div role="group" aria-label="三角形个数">
               <button type="button" data-count="3" aria-pressed="false">三块</button>
               <button type="button" data-count="4" aria-pressed="true">四块</button>
+              <button type="button" data-count="7" aria-pressed="false">七块</button>
+              <button type="button" data-count="8" aria-pressed="false">八块</button>
             </div>
             <button type="button" id="disk-reset">回到最小圆</button>
           </div>
@@ -134,6 +122,24 @@
           <figcaption id="disk-note" aria-live="polite">圆心用空心点标出，实心点标出圆周上的顶点。</figcaption>
           <noscript><img src="./triangles.png" alt="三个和四个等边三角形的最小覆盖圆及其精确半径"></noscript>
         </figure>
+        <div class="math-story disk-story">
+          <p>三块时，最小半径是 <strong>3(√3 − √2) ≈ 0.953512</strong>。四块时约为 <strong>0.980598</strong>。重新摆一摆，半径只多了约 0.027，竟能再放进一整块。</p>
+          <p><a href="https://erich-friedman.github.io/packing/triincir/">Erich Friedman</a> 在 1997 年找到了三块、四块和七块的摆法。三块和四块的最小半径及摆法唯一性，Codex 都已用 Lean 4 验证。</p>
+          <details class="math-bound">
+            <summary>四块的精确半径是多少？摆法为什么唯一？</summary>
+            <p>最小半径是 <strong>(√3 / 2)(1 + <var>w</var>) ≈ 0.980598</strong>。其中 <var>w</var> 是方程 <var>w</var>⁴ + 30<var>w</var>² − 72<var>w</var> + 9 = 0 在 (0.13, 0.14) 内唯一的根。</p>
+            <p>要排除所有更小的圆，证明先沿三角形的边把每一对分开，再看这些边的法向能不能在一整圈里排得下。还要单独处理圆心落在某一块内部的情形。</p>
+            <p>切到四块，注意图里经过圆心的那条公共边。最优时，三个三角形的位置会互相锁定，第四块能转动的角度被两边的邻居夹到了零。把整盘转一转，必要时翻个面，就能和图里完全重合。<a href="./triangles-4-unique.pdf">看四块唯一性的图解证明</a>。</p>
+          </details>
+          <p>七块沿正七边形的边向内排开，半径约为 <strong>1.152382</strong>。再加一块，圆心就落进了一个三角形，另外七块沿着它的三条边分别排成两块、两块、三块。Maurizio Morandi 在 2008 年找到的这套八块摆法，半径约为 <strong>1.263359</strong>。</p>
+          <p>Codex 给出了<a href="./triangles-7.pdf">七块的几何证明</a>和<a href="./triangles-8.pdf">八块的计算机辅助证明</a>（<a href="https://github.com/caolvchong218/triangle-disk-packings/tree/main/papers/eight">核验程序</a>）。两份证明稿都讨论了最优性和唯一性，尚未经过 Lean 验证或外部评审。</p>
+          <p>还有一组<a href="./triangle-atlas.html#n=366">可以放大看的装填图</a>，最多的一张有 1024 块。</p>
+          <div class="links">
+            <a href="./triangles-3.pdf">三块证明 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+            <a href="./triangles-4.pdf">四块证明 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+            <a href="https://github.com/caolvchong218/triangle-disk-packings/blob/main/README.zh-CN.md">Lean 证明 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+        </div>
       </article>
       <article class="math-feature" id="erdos151">
         <div class="math-story">
