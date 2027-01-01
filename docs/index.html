@@ -99,11 +99,12 @@
           <h3 id="disk-title">三个或四个等边三角形，<br>多小的圆能装下？</h3>
           <p>我很喜欢这道题。每块三角形的边长都是 1，可以随便转、随便挪，边和顶点可以碰在一起，内部不能重叠。</p>
           <p>三块时，最小半径是 <strong>3(√3 − √2) ≈ 0.953512</strong>。四块时约为 <strong>0.980598</strong>。重新摆一摆，半径只多了约 0.027，竟能再放进一整块。</p>
-          <p><a href="https://erich-friedman.github.io/packing/triincir/">Friedman</a> 在 1997 年就找到了这两种摆法。我好奇的是，换个摆法，圆还能再小一点吗？两道题的答案都是<strong>不能</strong>。Codex 写出了证明，两条最小半径定理都已通过 Lean 4 检查。</p>
+          <p><a href="https://erich-friedman.github.io/packing/triincir/">Friedman</a> 在 1997 年就找到了这两种摆法。换个摆法，圆还能再小一点吗？<strong>不能。连最优摆法也只有一种。</strong>无论三块还是四块，把整盘转一转，必要时翻个面，就能和图里完全重合。Codex 给出的最小半径和唯一性证明都已通过 Lean 4 检查。</p>
           <details class="math-bound">
-            <summary>四块的精确答案是什么？</summary>
+            <summary>四块的精确半径是多少？摆法为什么唯一？</summary>
             <p>最小半径是 <strong>(√3 / 2)(1 + <var>w</var>) ≈ 0.980598</strong>。其中 <var>w</var> 是方程 <var>w</var>⁴ + 30<var>w</var>² − 72<var>w</var> + 9 = 0 在 (0.13, 0.14) 内唯一的根。</p>
             <p>图里能看到一种摆法。要排除所有更小的圆，证明先沿三角形的边把每一对分开，再看这些边的法向能不能在一整圈里排得下。还要单独处理圆心落在某一块内部的情形。</p>
+            <p>注意图里经过圆心的那条公共边。最优时，三个三角形的位置会互相锁定，第四块能转动的角度被两边的邻居夹到了零。于是有两块必须沿整条边贴合。<a href="./triangles-4-unique.pdf">看四块唯一性的图解证明</a>。</p>
           </details>
           <div class="links">
             <a href="./triangles-3.pdf">三块证明 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
